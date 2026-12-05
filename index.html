@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Padel coach log</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Padel coach log</h1>
+    <nav class="tabs">
+      <button type="button" class="tab is-active" data-view="sessions">Sessions</button>
+      <button type="button" class="tab" data-view="players">Players</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- SESSIONS VIEW -->
+    <section id="view-sessions" class="view layout-two">
+      <form id="session-form" class="panel" novalidate>
+        <h2>New session</h2>
+
+        <div class="row three">
+          <label class="field">Date
+            <input type="date" id="s-date" required>
+          </label>
+          <label class="field">Start
+            <input type="time" id="s-start" required>
+          </label>
+          <label class="field">End
+            <input type="time" id="s-end" required>
+          </label>
+        </div>
+
+        <fieldset>
+          <legend>Players</legend>
+          <div id="player-picker" class="chips"></div>
+          <p id="session-type" class="hint"></p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Subjects</legend>
+          <div id="subject-picker"></div>
+        </fieldset>
+
+        <label class="field">Notes
+          <textarea id="s-notes" rows="4" placeholder="What worked, what to fix next time…"></textarea>
+        </label>
+
+        <p id="form-error" class="error" role="alert"></p>
+        <div class="actions">
+          <button type="submit" class="btn primary">Save session</button>
+          <span id="form-ok" class="ok" role="status"></span>
+        </div>
+      </form>
+
+      <section class="panel">
+        <div class="history-head">
+          <h2>History</h2>
+          <select id="filter-player" aria-label="Filter by player"></select>
+        </div>
+        <div id="history-list"></div>
+      </section>
+    </section>
+
+    <!-- PLAYERS VIEW -->
+    <section id="view-players" class="view" hidden>
+      <div class="panel narrow">
+        <h2>Players</h2>
+        <form id="player-form" class="inline-form" novalidate>
+          <input type="text" id="p-name" placeholder="Player name" maxlength="40" autocomplete="off" aria-label="Player name">
+          <button type="submit" class="btn primary">Add player</button>
+        </form>
+        <p id="player-error" class="error" role="alert"></p>
+        <ul id="player-list" class="list"></ul>
+        <p class="hint">Deleting a player keeps their name in past sessions.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
