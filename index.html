@@ -9,16 +9,26 @@
 <body>
   <header class="topbar">
     <h1>Padel coach log</h1>
+
+    <div class="month-switch" role="group" aria-label="Month shown">
+      <button type="button" id="month-prev" aria-label="Previous month">&#8249;</button>
+      <span id="month-label" aria-live="polite"></span>
+      <button type="button" id="month-next" aria-label="Next month">&#8250;</button>
+      <button type="button" id="month-today" class="month-today" hidden>This month</button>
+    </div>
+
     <nav class="tabs">
-      <button type="button" class="tab is-active" data-view="sessions">Sessions</button>
+      <button type="button" class="tab is-active" data-view="log">Log session</button>
+      <button type="button" class="tab" data-view="history">History</button>
       <button type="button" class="tab" data-view="players">Players</button>
+      <button type="button" class="tab" data-view="overview">Overview</button>
     </nav>
   </header>
 
   <main>
-    <!-- SESSIONS VIEW -->
-    <section id="view-sessions" class="view layout-two">
-      <form id="session-form" class="panel" novalidate>
+    <!-- LOG SESSION -->
+    <section id="view-log" class="view">
+      <form id="session-form" class="panel form-panel" novalidate>
         <h2>New session</h2>
 
         <div class="row three">
@@ -35,7 +45,12 @@
 
         <fieldset>
           <legend>Players</legend>
-          <div id="player-picker" class="chips"></div>
+          <div class="combo">
+            <input type="text" id="player-search" placeholder="Search or pick a player" autocomplete="off"
+                   role="combobox" aria-expanded="false" aria-controls="player-suggestions" aria-autocomplete="list">
+            <ul id="player-suggestions" class="suggestions" role="listbox" hidden></ul>
+          </div>
+          <div id="selected-players" class="chips"></div>
           <p id="session-type" class="hint"></p>
         </fieldset>
 
@@ -54,27 +69,98 @@
           <span id="form-ok" class="ok" role="status"></span>
         </div>
       </form>
-
-      <section class="panel">
-        <div class="history-head">
-          <h2>History</h2>
-          <select id="filter-player" aria-label="Filter by player"></select>
-        </div>
-        <div id="history-list"></div>
-      </section>
     </section>
 
-    <!-- PLAYERS VIEW -->
-    <section id="view-players" class="view" hidden>
-      <div class="panel narrow">
+    <!-- HISTORY -->
+    <section id="view-history" class="view" hidden>
+      <div class="panel">
+        <div class="history-head">
+          <h2>History</h2>
+          <span id="history-count" class="hint"></span>
+        </div>
+
+        <div class="filters">
+          <label class="field">Day
+            <input type="date" id="f-date">
+          </label>
+          <label class="field">Starts from
+            <input type="time" id="f-from">
+          </label>
+          <label class="field">Starts until
+            <input type="time" id="f-to">
+          </label>
+          <label class="field">Player
+            <select id="f-player"></select>
+          </label>
+          <label class="field">Subject
+            <select id="f-subject"></select>
+          </label>
+          <label class="field">Notes
+            <input type="text" id="f-text" placeholder="Search notes" autocomplete="off">
+          </label>
+        </div>
+        <button type="button" class="btn" id="f-clear">Clear filters</button>
+
+        <div id="history-list" class="history-list"></div>
+      </div>
+    </section>
+
+    <!-- PLAYERS -->
+    <section id="view-players" class="view layout-two" hidden>
+      <div class="panel">
         <h2>Players</h2>
         <form id="player-form" class="inline-form" novalidate>
-          <input type="text" id="p-name" placeholder="Player name" maxlength="40" autocomplete="off" aria-label="Player name">
+          <input type="text" id="p-name" placeholder="New player name" maxlength="40" autocomplete="off" aria-label="New player name">
           <button type="submit" class="btn primary">Add player</button>
         </form>
         <p id="player-error" class="error" role="alert"></p>
-        <ul id="player-list" class="list"></ul>
-        <p class="hint">Deleting a player keeps their name in past sessions.</p>
+        <input type="search" id="player-filter" placeholder="Search players" aria-label="Search players" autocomplete="off">
+        <ul id="player-list" class="pick-list"></ul>
+      </div>
+
+      <div class="panel" id="player-profile"></div>
+    </section>
+
+    <!-- OVERVIEW -->
+    <section id="view-overview" class="view" hidden>
+      <div class="overview-grid">
+        <div class="panel stat stat-hero">
+          <div class="num" id="ov-total">0</div>
+          <div class="stat-label" id="ov-total-label">sessions</div>
+        </div>
+        <div class="panel stat">
+          <div class="num" id="ov-hours">0</div>
+          <div class="stat-label">time on court</div>
+        </div>
+        <div class="panel stat">
+          <div class="num" id="ov-players">0</div>
+          <div class="stat-label">players trained</div>
+        </div>
+        <div class="panel stat">
+          <div class="split" id="ov-split"></div>
+        </div>
+      </div>
+
+      <div class="layout-two">
+        <div class="panel">
+          <h2>Sessions per player</h2>
+          <div id="ov-by-player"></div>
+        </div>
+        <div class="panel">
+          <h2>Subjects worked on</h2>
+          <div id="ov-by-subject"></div>
+        </div>
+      </div>
+
+      <div class="panel backup">
+        <h2>Backup</h2>
+        <p class="hint">Your data is stored in this browser only. Export a backup file now and then, and import it to restore or move to another PC. Import adds anything missing and keeps what you already have.</p>
+        <div class="actions">
+          <button type="button" class="btn primary" id="btn-export">Export backup</button>
+          <button type="button" class="btn" id="btn-import">Import backup</button>
+          <input type="file" id="import-file" accept=".json,application/json" hidden>
+          <span id="backup-status" class="ok" role="status"></span>
+        </div>
       </div>
     </section>
   </main>
